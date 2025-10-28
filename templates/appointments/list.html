@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Moje wizyty{% endblock %}
+{% block content %}
+  <h1>Moje wizyty</h1>
+
+  {% if not request.user.is_authenticated %}
+    <p>Aby zobaczyć swoje wizyty, <a href="/admin/login/?next=/appointments/">zaloguj się</a>.</p>
+  {% else %}
+    {% if appointments %}
+      <table class="table">
+        <thead>
+          <tr><th>Data</th><th>Lekarz</th><th>Status</th><th>Notatka</th></tr>
+        </thead>
+        <tbody>
+        {% for a in appointments %}
+          <tr>
+            <td>{{ a.start_dt|date:"Y-m-d H:i" }} – {{ a.end_dt|date:"H:i" }}</td>
+            <td>{{ a.doctor.user.get_full_name|default:a.doctor.user.username }}</td>
+            <td>{{ a.get_status_display }}</td>
+            <td>{{ a.patient_note|default:"—" }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Nie masz jeszcze żadnych wizyt.</p>
+    {% endif %}
+    <p><a class="btn" href="/appointments/book/">Umów nową wizytę</a></p>
+  {% endif %}
+{% endblock %}

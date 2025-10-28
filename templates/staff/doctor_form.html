@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Dodaj lekarza{% endblock %}
+{% block content %}
+<h1>Dodaj lekarza</h1>
+<form method="post" class="form">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Zapisz</button>
+  <a class="btn btn-outline" href="{% url 'staff_doctors_list' %}">Anuluj</a>
+</form>
+{% endblock %}

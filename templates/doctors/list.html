@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Lekarze{% endblock %}
+{% block content %}
+  <h1>Lekarze</h1>
+  <form method="get" class="toolbar">
+    <input name="q" value="{{ request.GET.q }}" placeholder="Szukaj po specjalizacji lub nazwisku">
+    <button type="submit">Szukaj</button>
+  </form>
+
+  {% if doctors %}
+    <ul class="list">
+      {% for d in doctors %}
+        <li class="card">
+          <div class="card-title">{{ d.title }} {{ d.user.get_full_name|default:d.user.username }}</div>
+          <div class="muted">{{ d.specialization }}</div>
+          <a class="btn" href="/appointments/book/?doctor={{ d.id }}">Umów wizytę</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Brak wyników.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Usuń lekarza{% endblock %}
+{% block content %}
+<h1>Usuń lekarza</h1>
+<p>Czy na pewno chcesz usunąć: <b>{{ doctor.user.get_full_name|default:doctor.user.username }}</b> (PWZ {{ doctor.license_number }})?</p>
+<form method="post">{% csrf_token %}
+  <button class="btn" type="submit">Tak, usuń</button>
+  <a class="btn btn-outline" href="{% url 'staff_doctors_list' %}">Anuluj</a>
+</form>
+{% endblock %}

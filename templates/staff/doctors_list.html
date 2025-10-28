@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Personel – Lekarze{% endblock %}
+{% block content %}
+<h1>Lekarze</h1>
+
+<form method="get" class="toolbar">
+  <input name="q" value="{{ q }}" placeholder="Szukaj po nazwisku/specjalizacji">
+  <button type="submit">Szukaj</button>
+  <a class="btn" href="{% url 'staff_doctor_add' %}" style="margin-left:auto;">+ Dodaj lekarza</a>
+</form>
+
+{% if doctors %}
+<table class="table">
+  <thead><tr><th>Imię i nazwisko</th><th>Specjalizacja</th><th>PWZ</th><th></th></tr></thead>
+  <tbody>
+  {% for d in doctors %}
+    <tr>
+      <td>{{ d.title }} {{ d.user.get_full_name|default:d.user.username }}</td>
+      <td>{{ d.specialization|default:"—" }}</td>
+      <td>{{ d.license_number }}</td>
+      <td>
+        <form method="post" action="{% url 'staff_doctor_delete' d.id %}" onsubmit="return confirm('Usunąć lekarza?')">
+          {% csrf_token %}
+          <button class="btn btn-outline" type="submit">Usuń</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Brak lekarzy.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Umów wizytę{% endblock %}
+{% block content %}
+  <h1>Umów wizytę</h1>
+
+  {% if not request.user.is_authenticated %}
+    <p>Aby umówić wizytę, <a href="/admin/login/?next={{ request.path|urlencode }}">zaloguj się</a>.</p>
+  {% else %}
+    <form method="post" class="form">
+      {% csrf_token %}
+      <div class="field">
+        <label for="id_doctor">Lekarz</label>
+        <select id="id_doctor" name="doctor" required>
+          <option value="">— wybierz —</option>
+          {% for d in doctors %}
+            <option value="{{ d.id }}" {% if d.id|stringformat:"s" == request.GET.doctor %}selected{% endif %}>
+              {{ d.title }} {{ d.user.get_full_name|default:d.user.username }} — {{ d.specialization }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="id_date">Data</label>
+        <input id="id_date" type="date" name="date" value="{{ request.GET.date }}" required>
+      </div>
+
+      <div class="field">
+        <label for="id_start">Godzina startu</label>
+        <input id="id_start" type="time" name="start" step="900" required>
+      </div>
+
+      <div class="field">
+        <label for="id_duration">Czas trwania (min)</label>
+        <input id="id_duration" type="number" name="duration" min="5" max="120" value="20" required>
+      </div>
+
+      <div class="field">
+        <label for="id_note">Notatka pacjenta</label>
+        <textarea id="id_note" name="patient_note" rows="3" placeholder="Krótko opisz powód wizyty (opcjonalnie)"></textarea>
+      </div>
+
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+      {% if info %}<p class="info">{{ info }}</p>{% endif %}
+
+      <button class="btn" type="submit">Zarezerwuj</button>
+      <a class="btn btn-outline" href="/doctors/">Wróć do listy lekarzy</a>
+    </form>
+  {% endif %}
+{% endblock %}

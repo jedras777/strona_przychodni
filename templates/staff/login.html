@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Logowanie personelu{% endblock %}
+{% block content %}
+<h1>Logowanie personelu</h1>
+<form method="post" class="form">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Zaloguj</button>
+</form>
+<p><a href="/">← Wróć</a></p>
+{% endblock %}
